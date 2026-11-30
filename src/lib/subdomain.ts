@@ -7,6 +7,8 @@
 export const RESERVED_SLUGS = new Set([
   "app", "www", "api", "admin", "platform", "ops", "assets", "static",
   "mail", "ftp", "login", "register", "get-started", "dashboard", "squadino",
+  // The Squadino Progress app (progress.squadino.com) and its staff console (progress-ops.squadino.com).
+  "progress", "progress-ops",
 ]);
 
 // DNS-label-safe: lowercase letters/digits/hyphens only, no leading/trailing

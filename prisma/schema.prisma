@@ -147,6 +147,7 @@ model Package {
 // ─── CLUB (one per sports club) ───────────────────────────────────────────────
 
 model Club {
+  integrationKeys IntegrationKey[]
   id                      String     @id @default(cuid())
   name                    String
   slug                    String     @unique // also the club's subdomain segment, e.g. "wantirnatc" -> wantirnatc.squadino.com
@@ -243,6 +244,8 @@ model Club {
   faceProfiles         FaceProfile[]
   deactivation         ClubDeactivation?
   billing              ClubBilling?
+  paymentSettings      ClubPaymentSettings?
+  membershipFee        MembershipFeeSettings?
   holdOffers           HoldOffer[]
   extraMemberRequests  ExtraMemberRequest[]
   eventTypes           ClubEventType[]
@@ -334,7 +337,7 @@ model User {
   newsViews           NewsView[]
   eventComments       EventComment[]
   eventRsvps          EventRSVP[]
-  rsvpsConfirmed      EventRSVP[]          @relation("RSVPConfirmedBy")
+  rsvpsConfirmed      EventRSVP[]          @relation("RSVPConfirmedBy") // roster responses this staff member confirmed for others
   marketplaceListings MarketplaceListing[]
   shiftsCreated       Shift[]              @relation("ShiftCreatedBy")
   shiftsApproved      Shift[]              @relation("ShiftApprovedBy")
@@ -365,6 +368,7 @@ model User {
   packPurchases        PackPurchase[]        @relation("PackOwner") // class packs this client holds
   programmeAssignments ProgrammeAssignment[] @relation("ProgrammeAssignee")
   workoutLogs          WorkoutLog[]          @relation("WorkoutLogOwner")
+  membershipPayment    MembershipPayment?
 
   @@unique([clubId, email])
   @@unique([clubId, username])
@@ -698,6 +702,58 @@ model ClubBilling {
   holdExtendedAt      DateTime?
 
   @@map("club_billing")
+}
+
+// A club's own bank details, entered once in Billing and shown to members who
+// owe the club money — merch bought by bank transfer, and the membership fee
+// (if the club charges one). Separate table (like club_billing) so the app
+// keeps working if it deploys before db-sync runs: code treats a missing table
+// as "not set up yet" (see clubPayments.server.ts).
+model ClubPaymentSettings {
+  clubId        String   @id
+  club          Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  payeeName     String   @default("")
+  bsb           String   @default("")
+  accountNumber String   @default("")
+  // Optional free-text note shown under the account details (e.g. "use your surname as the reference").
+  note          String   @default("")
+  updatedAt     DateTime @updatedAt
+
+  @@map("club_payment_settings")
+}
+
+// Whether a club charges its own members a fee to use the app, how much, how
+// often, and which modules a member who hasn't paid loses. Separate table (like
+// club_payment_settings) so the app works before db-sync: a missing table just
+// means "this club doesn't charge". blockedModules holds EnabledModules keys.
+model MembershipFeeSettings {
+  clubId         String   @id
+  club           Club     @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  enabled        Boolean  @default(false)
+  amountCents    Int      @default(0)
+  interval       String   @default("monthly") // "monthly" | "yearly"
+  blockedModules String[] @default([])
+  // Member roles the club chose NOT to charge (on top of admins, who are never
+  // charged). e.g. ["COACH","MODERATOR"]. Empty = charge everyone but admins.
+  exemptRoles    String[] @default([])
+  updatedAt      DateTime @updatedAt
+
+  @@map("club_membership_fee")
+}
+
+// A member's membership-fee payment. paidUntil is the end of the period they're
+// paid up to; a member owes when the club charges and paidUntil is null or past.
+// One row per member; absent = never marked paid. Rows ARE deleted with the user.
+model MembershipPayment {
+  userId     String    @id
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clubId     String
+  paidUntil  DateTime?
+  lastPaidAt DateTime?
+  updatedAt  DateTime  @updatedAt
+
+  @@index([clubId])
+  @@map("membership_payments")
 }
 
 // Who has a club's account open in the ops console right now (owner, 2026-10-23: customer care and moderators work on one club at a
@@ -1142,8 +1198,9 @@ model EventRSVP {
   user           User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
   guardianshipId String?
   guardianship   Guardianship? @relation(fields: [guardianshipId], references: [id], onDelete: Cascade)
-  // Mirror of the club app: set when a staff member confirmed a player's roster
-  // response on their behalf. Schema only — ops has no attendance UI.
+  // Set when a staff member (team manager/coach/admin/moderator) confirmed this
+  // response on the player's behalf from the match/comp roster. Null = the
+  // person (or their guardian) responded themselves.
   confirmedById  String?
   confirmedBy    User?         @relation("RSVPConfirmedBy", fields: [confirmedById], references: [id], onDelete: SetNull)
   status         RSVPStatus
@@ -2186,19 +2243,24 @@ model MemberPosition {
 }
 
 // ─── LADDERS ────────────────────────────────────────────────────────────────
-// Mirror of the club app's ladder tables (league tables for team sports). Ops
-// shares the database schema but has NO ladder UI — kept here only so the shared
-// schema stays in step (see CLAUDE.md). The club app owns the behaviour.
+// A league table ("ladder") for one category/division, owned by a club's
+// admins/moderators. Standings are COMPUTED from the fixtures below using the
+// points scheme set here — the app only totals games that were entered. Kept
+// self-contained (its own entrants) because a full table needs every team in
+// the division, including rival clubs the club never plays against directly.
 model Ladder {
   id          String          @id @default(cuid())
   clubId      String
   club        Club            @relation(fields: [clubId], references: [id], onDelete: Cascade)
-  name        String
-  sport       String?
+  name        String // the category, e.g. "Under 14 B — Division 2"
+  sport       String? // for sport scoping/labelling; null = all sports
   winPoints   Int             @default(3)
   drawPoints  Int             @default(1)
   lossPoints  Int             @default(0)
+  // Optional extra point awarded per fixture a bonus flag is set on (e.g.
+  // bonus-point rugby/cricket). 0 = no bonus points.
   bonusPoints Int             @default(0)
+  // Capture scores (points for/against + difference) vs win/draw/loss only.
   trackScores Boolean         @default(true)
   entrants    LadderEntrant[]
   fixtures    LadderFixture[]
@@ -2211,6 +2273,8 @@ model Ladder {
   @@map("ladders")
 }
 
+// A competitor in a ladder — one of our teams or a rival club. Free-text name,
+// optionally linked to one of our own Team rows.
 model LadderEntrant {
   id           String          @id @default(cuid())
   ladderId     String
@@ -2227,6 +2291,9 @@ model LadderEntrant {
   @@map("ladder_entrants")
 }
 
+// One fixture between two entrants. Standings count only fixtures marked
+// `played`. When `trackScores` is on, the outcome is derived from the scores;
+// otherwise it comes from `outcome` ("HOME" | "AWAY" | "DRAW").
 model LadderFixture {
   id            String        @id @default(cuid())
   ladderId      String
@@ -2237,7 +2304,7 @@ model LadderFixture {
   awayEntrant   LadderEntrant @relation("AwayEntrant", fields: [awayEntrantId], references: [id], onDelete: Cascade)
   homeScore     Int?
   awayScore     Int?
-  outcome       String?
+  outcome       String? // "HOME" | "AWAY" | "DRAW" — used when scores aren't tracked
   bonusHome     Boolean       @default(false)
   bonusAway     Boolean       @default(false)
   played        Boolean       @default(true)
@@ -2246,4 +2313,25 @@ model LadderFixture {
 
   @@index([ladderId])
   @@map("ladder_fixtures")
+}
+
+// A key a club's admin makes so Squadino Progress (a separate product) can READ the club's teams and athletes (Phase 3,
+// docs/claude/PROGRESS-APP-PLAN.md section 6). One key per connection; only a SHA-256 of the key is stored, so it can be shown
+// once and never again. The club is taken from the key, never from the request. Revoked, never deleted.
+model IntegrationKey {
+  id               String    @id @default(cuid())
+  clubId           String
+  club             Club      @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  name             String
+  tokenHash        String    @unique
+  // The admin ticked "members and parents have been told" when making the key (owner's decision 26).
+  shareConfirmedAt DateTime
+  createdById      String?
+  createdByName    String
+  lastUsedAt       DateTime?
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([clubId])
+  @@map("integration_keys")
 }
