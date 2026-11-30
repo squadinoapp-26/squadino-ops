@@ -30,6 +30,8 @@ describe("subdomainProblem", () => {
     expect(subdomainProblem("")).toMatch(/Enter a web address/);
     expect(subdomainProblem("app")).toMatch(/reserved/);
     expect(subdomainProblem("platform")).toMatch(/reserved/);
+    expect(subdomainProblem("progress")).toMatch(/reserved/);
+    expect(subdomainProblem("progress-ops")).toMatch(/reserved/);
     expect(subdomainProblem("a".repeat(64))).toMatch(/up to 63/);
   });
 });
