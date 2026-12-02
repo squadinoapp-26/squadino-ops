@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import FreeDaysCalendar from "./FreeDaysCalendar";
+import DraftHelper from "./DraftHelper";
 import { freeDaysEmail } from "@/lib/freeDaysEmail";
 import { NOTE_MAX, TEXT_MAX, TITLE_MAX, daysWord, describeFreeDates, parseFreeDaysRequest } from "@/lib/freeDays";
 import type { ClubChoice } from "@/lib/freeDays.server";
@@ -136,6 +137,7 @@ export default function FreeDaysForm({
       <section className={`${card} space-y-4`}>
         <h2 className="font-semibold">1. What happened</h2>
         <p className="text-sm text-slate-400">These words are emailed to the clubs, so write them for the customer, in plain language.</p>
+        <DraftHelper hasText={!!(title || whatHappened || whatWeAreDoing)} onDraft={(d) => { setTitle(d.title); setWhatHappened(d.whatHappened); setWhatWeAreDoing(d.whatWeDo); }} />
         <div>
           <label htmlFor="fd-title" className={label}>Title (also the email&apos;s subject)</label>
           <input id="fd-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={TITLE_MAX} placeholder="Service interruption on 3 November" className={field} />
