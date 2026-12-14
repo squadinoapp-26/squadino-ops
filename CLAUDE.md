@@ -157,3 +157,5 @@ start/resume a hold or cancel a subscription) · `ANTHROPIC_API_KEY` (optional: 
 Two-step sign-in (needs a `PlatformUser` column added from the club repo's schema first);
 tests only cover pure logic, so approve → subdomain → setup email has only been checked by
 hand.
+
+- **Payment check needs a note and a name (owner, 2026-12-14):** ticking "I've checked this signup's payment" (paid plans only) now requires a written note of HOW it was checked (`paymentNote`, up to 500 characters), for an admin approving straight away and for a moderator or customer care officer pre-approving. The ticker's name and role are added by the server from the signed-in person (never the form) and shown as "Payment checked by NAME (Role): note" (`paymentCheckLine`, `changeRequests.ts`) in the Logs (`signup.approve`, `signup.preapprove`), on the signup page and in the "Pre-approved clubs" box. When an admin approves a pre-approval, the Logs name the PRE-APPROVER as the checker, with their note. Stored in the request's JSON payload: no schema change; old pre-approvals without a note still show "Payment checked by <the pre-approver>".

@@ -4,6 +4,8 @@ import { recordAudit } from "@/lib/auditLog.server";
 import { normaliseSubdomain, subdomainProblem } from "@/lib/subdomain";
 import { ROOT_DOMAIN } from "@/lib/hostClub";
 import { ChangeError } from "@/lib/changeError";
+import { paymentCheckLine } from "@/lib/changeRequests";
+import { PLATFORM_ROLE_LABELS } from "@/lib/auth";
 
 type Actor = { id: string; name: string; role: string };
 
@@ -35,6 +37,8 @@ export async function approveSignup(input: {
   signupId: string;
   slug?: string;
   paymentChecked: boolean;
+  // Who ticked "I've checked the payment" and how they checked it: the approver themselves, or the pre-approver when an admin approves their request.
+  paymentCheck?: { byName: string; byRole: string; note?: string | null };
   actor: Actor;
   note: string | null;
 }): Promise<{ clubId: string; clubCode: string }> {
@@ -60,7 +64,7 @@ export async function approveSignup(input: {
     targetType: "signup",
     targetId: input.signupId,
     targetLabel: signup.clubName,
-    note: [`Created club ${result.club.name} (${result.club.code}) at ${result.club.slug}.${ROOT_DOMAIN}`, input.note].filter(Boolean).join(" · "),
+    note: [`Created club ${result.club.name} (${result.club.code}) at ${result.club.slug}.${ROOT_DOMAIN}`, input.paymentCheck ? paymentCheckLine({ name: input.paymentCheck.byName, roleLabel: PLATFORM_ROLE_LABELS[input.paymentCheck.byRole] ?? input.paymentCheck.byRole }, input.paymentCheck.note) : null, input.note].filter(Boolean).join(" · "),
   });
   return { clubId: result.club.id, clubCode: result.club.code };
 }

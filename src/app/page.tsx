@@ -105,7 +105,7 @@ export default async function OpsDashboard() {
       preApproved: awaitingAdmin.flatMap((r) => {
         const s = waitingById.get(r.signupId);
         return s && r.kind === "PREAPPROVE"
-          ? [{ signupId: s.id, clubName: s.clubName, packageKey: s.packageKey, contactName: s.contactName, slug: r.slug, paymentChecked: r.paymentChecked, notes: r.text, preApprovedByName: r.requestedByName, preApprovedByRole: r.requestedByRole, createdAt: r.createdAt }]
+          ? [{ signupId: s.id, clubName: s.clubName, packageKey: s.packageKey, contactName: s.contactName, slug: r.slug, paymentChecked: r.paymentChecked, paymentNote: r.paymentNote, paymentCheckedByName: r.paymentCheckedByName, paymentCheckedByRole: r.paymentCheckedByRole, notes: r.text, preApprovedByName: r.requestedByName, preApprovedByRole: r.requestedByRole, createdAt: r.createdAt }]
           : [];
       }),
       rejected: rejectedSignups.map((s) => ({

@@ -133,7 +133,17 @@ export async function executeChange(
     case "SIGNUP_PREAPPROVE": {
       // The admin's approval of a pre-approved signup: the club is created now, in the admin's name.
       const p = payload as SignupPreApprovePayload;
-      await approveSignup({ signupId: p.signupId, slug: p.slug, paymentChecked: p.paymentChecked === true, actor, note: note ?? null });
+      await approveSignup({
+        signupId: p.signupId,
+        slug: p.slug,
+        paymentChecked: p.paymentChecked === true,
+        // The payment was checked by the person who pre-approved it, so the Logs name them (and their note), not the admin.
+        paymentCheck: p.paymentChecked === true && p.paymentCheckedByName
+          ? { byName: p.paymentCheckedByName, byRole: p.paymentCheckedByRole ?? "", note: p.paymentNote ?? null }
+          : undefined,
+        actor,
+        note: note ?? null,
+      });
       return;
     }
 

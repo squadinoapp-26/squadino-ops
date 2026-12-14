@@ -17,6 +17,10 @@ export interface PendingSignupRequest {
   // Pre-approvals only: the web address they picked and whether they checked the payment.
   slug: string | null;
   paymentChecked: boolean;
+  // How it was checked, and who ticked the box.
+  paymentNote: string | null;
+  paymentCheckedByName: string | null;
+  paymentCheckedByRole: string | null;
   requestedByName: string;
   requestedByRole: string;
   createdAt: Date;
@@ -31,7 +35,7 @@ export async function listPendingSignupRequests(): Promise<PendingSignupRequest[
       orderBy: { createdAt: "asc" },
     });
     return rows.flatMap((r) => {
-      const p = r.payload as { signupId?: unknown; reason?: unknown; slug?: unknown; paymentChecked?: unknown; notes?: unknown } | null;
+      const p = r.payload as { signupId?: unknown; reason?: unknown; slug?: unknown; paymentChecked?: unknown; notes?: unknown; paymentNote?: unknown; paymentCheckedByName?: unknown; paymentCheckedByRole?: unknown } | null;
       if (!p || typeof p.signupId !== "string") return [];
       const kind: SignupRequestKind = r.type === "SIGNUP_PREAPPROVE" ? "PREAPPROVE" : "REJECT";
       return [{
@@ -41,6 +45,9 @@ export async function listPendingSignupRequests(): Promise<PendingSignupRequest[
         text: r.reason ?? (typeof (kind === "REJECT" ? p.reason : p.notes) === "string" ? ((kind === "REJECT" ? p.reason : p.notes) as string) : null),
         slug: typeof p.slug === "string" ? p.slug : null,
         paymentChecked: p.paymentChecked === true,
+        paymentNote: typeof p.paymentNote === "string" ? p.paymentNote : null,
+        paymentCheckedByName: typeof p.paymentCheckedByName === "string" ? p.paymentCheckedByName : null,
+        paymentCheckedByRole: typeof p.paymentCheckedByRole === "string" ? p.paymentCheckedByRole : null,
         requestedByName: r.requestedByName,
         requestedByRole: r.requestedByRole,
         createdAt: r.createdAt,

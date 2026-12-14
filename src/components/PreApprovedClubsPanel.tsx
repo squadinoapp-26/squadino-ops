@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PLATFORM_ROLE_LABELS } from "@/lib/auth";
+import { paymentCheckLine } from "@/lib/changeRequests";
 
 const when = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Melbourne", dateStyle: "medium" });
 
@@ -10,6 +11,9 @@ export interface PreApprovedSignup {
   contactName: string;
   slug: string | null;
   paymentChecked: boolean;
+  paymentNote: string | null;
+  paymentCheckedByName: string | null;
+  paymentCheckedByRole: string | null;
   notes: string | null;
   preApprovedByName: string;
   preApprovedByRole: string;
@@ -38,7 +42,7 @@ export default function PreApprovedClubsPanel({ items, rootDomain }: { items: Pr
             <div className="min-w-0">
               <p className="text-sm font-medium">{r.clubName}</p>
               <p className="text-xs text-slate-400 mt-0.5">{`${r.contactName} · ${r.packageKey} · ${r.slug ? `${r.slug}.${rootDomain}` : "web address from the club name"}`}</p>
-              <p className="text-xs text-slate-400">{r.paymentChecked ? "Payment checked" : "No payment to check"}</p>
+              <p className="text-xs text-slate-400">{r.paymentChecked ? paymentCheckLine({ name: r.paymentCheckedByName ?? r.preApprovedByName, roleLabel: PLATFORM_ROLE_LABELS[r.paymentCheckedByRole ?? r.preApprovedByRole] ?? (r.paymentCheckedByRole ?? r.preApprovedByRole) }, r.paymentNote) : "No payment to check"}</p>
               {r.notes && <p className="text-sm text-slate-300 mt-1">{`Notes: ${r.notes}`}</p>}
               <p className="text-xs text-slate-500 mt-0.5">
                 {`Pre-approved by ${r.preApprovedByName} (${PLATFORM_ROLE_LABELS[r.preApprovedByRole] ?? r.preApprovedByRole}) · ${when.format(r.createdAt)}`}

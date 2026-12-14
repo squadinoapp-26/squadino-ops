@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getPlatformUser, canReviewSignups, canApproveChanges } from "@/lib/auth";
 import { recordAudit } from "@/lib/auditLog.server";
-import { cleanReason, parseSignupPreApprove } from "@/lib/changeRequests";
+import { cleanReason, parseSignupPreApprove, paymentCheckLine } from "@/lib/changeRequests";
+import { PLATFORM_ROLE_LABELS } from "@/lib/auth";
 import { submitChange } from "@/lib/changeRequests.server";
 import { ChangeError } from "@/lib/changeError";
 import { approveSignup, checkWebAddress } from "@/lib/signupApproval.server";
@@ -43,10 +44,16 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (canApproveChanges(reviewer.role)) {
       const reason = cleanReason(body?.reason);
       if (!reason) return NextResponse.json({ error: "Give a reason for approving this signup." }, { status: 400 });
+      // Ticking "I've checked the payment" needs its own written note, kept with the ticker's name.
+      const paymentNote = cleanReason(body?.paymentNote);
+      if (body?.paymentChecked === true && !paymentNote) {
+        return NextResponse.json({ error: "Say how you checked the payment (for example, which payment you saw in Stripe)." }, { status: 400 });
+      }
       const result = await approveSignup({
         signupId: id,
         slug: body?.slug,
         paymentChecked: body?.paymentChecked === true,
+        paymentCheck: body?.paymentChecked === true ? { byName: reviewer.name, byRole: reviewer.role, note: paymentNote } : undefined,
         actor: reviewer,
         note: `Reason: ${reason}`,
       });
@@ -57,7 +64,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const parsed = parseSignupPreApprove(id, body, { needsPaymentCheck: !!signup.stripeCustomerId });
     if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
     const slug = await checkWebAddress(parsed.payload.slug);
-    const payload = { ...parsed.payload, slug };
+    const payload = { ...parsed.payload, slug, ...(parsed.payload.paymentChecked ? { paymentCheckedByName: reviewer.name, paymentCheckedByRole: reviewer.role } : {}) };
 
     await submitChange({ type: "SIGNUP_PREAPPROVE", clubId: null, payload, reason: payload.notes, targetLabel: signup.clubName }, reviewer);
     // The request itself is logged by submitChange; this line puts it on the signup's own history too.
@@ -68,7 +75,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       targetLabel: signup.clubName,
       note: [
         slug ? `Web address ${slug}.${ROOT_DOMAIN}` : "Web address from the club name",
-        payload.paymentChecked ? "payment checked" : "no payment to check",
+        payload.paymentChecked ? paymentCheckLine({ name: reviewer.name, roleLabel: PLATFORM_ROLE_LABELS[reviewer.role] ?? reviewer.role }, payload.paymentNote) : "no payment to check",
         payload.notes ? `Notes: ${payload.notes}` : null,
       ].filter(Boolean).join(" · "),
     });

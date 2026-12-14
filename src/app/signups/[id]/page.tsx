@@ -8,6 +8,7 @@ import SignupRequestDecision from "@/components/SignupRequestDecision";
 import { pendingEditFor, pendingRequestFor, listSignupHistory } from "@/lib/signupReview.server";
 import { auditActionLabel, formatAuditValue } from "@/lib/auditLog";
 import { PLATFORM_ROLE_LABELS } from "@/lib/auth";
+import { paymentCheckLine } from "@/lib/changeRequests";
 import { getPlatformUser, canReviewSignups, canEditSignups, canViewLogs, canApproveChanges, requirePlatformSessionOrRedirect } from "@/lib/auth";
 import { signupPackageLabel } from "@/lib/signupPackages";
 import { suggestSubdomains } from "@/lib/subdomain";
@@ -201,7 +202,12 @@ export default async function SignupDetailPage({ params }: { params: Promise<{ i
           <div className="bg-slate-800 border border-green-800/60 rounded-2xl p-6 space-y-3">
             <p className="font-semibold">Pre-approved, waiting for an admin</p>
             <p className="text-sm text-slate-300">
-              {`${pending.requestedByName} (${PLATFORM_ROLE_LABELS[pending.requestedByRole] ?? pending.requestedByRole}) checked this signup${pending.paymentChecked ? " and its payment" : ""} and pre-approved it · ${when(pending.createdAt)}.`}
+              {`${pending.requestedByName} (${PLATFORM_ROLE_LABELS[pending.requestedByRole] ?? pending.requestedByRole}) checked this signup and pre-approved it · ${when(pending.createdAt)}.`}
+            </p>
+            <p className="text-sm text-slate-300">
+              {pending.paymentChecked
+                ? paymentCheckLine({ name: pending.paymentCheckedByName ?? pending.requestedByName, roleLabel: PLATFORM_ROLE_LABELS[pending.paymentCheckedByRole ?? pending.requestedByRole] ?? (pending.paymentCheckedByRole ?? pending.requestedByRole) }, pending.paymentNote)
+                : "No payment to check."}
             </p>
             <p className="text-sm text-slate-300">
               {`Web address: ${pending.slug ? `${pending.slug}.${ROOT_DOMAIN}` : "from the club name"}`}
