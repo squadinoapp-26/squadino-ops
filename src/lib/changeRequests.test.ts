@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   billingActionFor, cleanReason, describeChange, isChangeType, parseExtension, parsePackageEdit, parsePlanChange, parseSignupPreApprove, parseSignupReject,
-  parseSignupEditRequest, signupEditChanges, decisionNoteRequired, requestStatusLabel, REASON_MAX, CHANGE_TYPES, parseExtraMembersRemove,
+  parseSignupEditRequest, signupEditChanges, decisionNoteRequired, requestStatusLabel, REASON_MAX, CHANGE_TYPES, parseExtraMembersRemove, paymentCheckLine,
 } from "./changeRequests";
 import type { SignupEditData } from "./signupEdit";
 
@@ -143,10 +143,13 @@ describe("pre-approving a signup (SIGNUP_PREAPPROVE)", () => {
   });
 
   it("makes the pre-approver confirm the payment on a paid plan, and notes are optional", () => {
-    expect(parseSignupPreApprove("s1", { slug: " walkerscc ", paymentChecked: true, notes: " Checked in Stripe " }, { needsPaymentCheck: true })).toEqual({
+    expect(parseSignupPreApprove("s1", { slug: " walkerscc ", paymentChecked: true, paymentNote: " Saw $49 in Stripe ", notes: " Checked in Stripe " }, { needsPaymentCheck: true })).toEqual({
       ok: true,
-      payload: { signupId: "s1", slug: "walkerscc", paymentChecked: true, notes: "Checked in Stripe" },
+      payload: { signupId: "s1", slug: "walkerscc", paymentChecked: true, paymentNote: "Saw $49 in Stripe", notes: "Checked in Stripe" },
     });
+    // Ticking the payment box needs a written note of how it was checked.
+    expect(parseSignupPreApprove("s1", { paymentChecked: true }, { needsPaymentCheck: true }).ok).toBe(false);
+    expect(parseSignupPreApprove("s1", { paymentChecked: true, paymentNote: "   " }, { needsPaymentCheck: true }).ok).toBe(false);
     expect(parseSignupPreApprove("s1", { paymentChecked: false }, { needsPaymentCheck: true }).ok).toBe(false);
     expect(parseSignupPreApprove("s1", {}, { needsPaymentCheck: true }).ok).toBe(false);
     expect(parseSignupPreApprove("s1", {}, { needsPaymentCheck: false })).toEqual({
@@ -336,5 +339,12 @@ describe("removing extra members from a club", () => {
     );
     expect(describeChange("EXTRA_MEMBERS_REMOVE", { members: 1, credit: false, emailClub: false })).toContain("nothing is credited for the current month");
     expect(describeChange("EXTRA_MEMBERS_REMOVE", { members: 1, credit: false, emailClub: false })).toContain("nobody is emailed");
+  });
+});
+
+describe("paymentCheckLine", () => {
+  it("always says who checked the payment, and how", () => {
+    expect(paymentCheckLine({ name: "Jo Smith", roleLabel: "Moderator" }, "saw it in Stripe")).toBe("Payment checked by Jo Smith (Moderator): saw it in Stripe");
+    expect(paymentCheckLine({ name: "Jo Smith", roleLabel: "Moderator" }, null)).toBe("Payment checked by Jo Smith (Moderator)");
   });
 });

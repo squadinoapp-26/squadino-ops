@@ -32,6 +32,8 @@ export default function SignupActions({
   const router = useRouter();
   const [subdomain, setSubdomain] = useState(suggestedSubdomain);
   const [paymentChecked, setPaymentChecked] = useState(false);
+  // How the payment was checked: required once the box is ticked, and recorded with the ticker's name.
+  const [paymentNote, setPaymentNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [rejecting, setRejecting] = useState(false);
@@ -52,7 +54,7 @@ export default function SignupActions({
     const res = await fetch(`/api/signups/${id}/approve`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ paymentChecked, slug, ...(isAdmin ? { reason: approveText } : { notes: approveText }) }),
+      body: JSON.stringify({ paymentChecked, paymentNote, slug, ...(isAdmin ? { reason: approveText } : { notes: approveText }) }),
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok) {
@@ -117,6 +119,14 @@ export default function SignupActions({
             <span className="text-sm text-slate-300">I&apos;ve checked this signup&apos;s payment</span>
           </label>
         )}
+        {needsPaymentCheck && paymentChecked && (
+          <div>
+            <label htmlFor="payment-note" className="block text-xs uppercase tracking-wide text-slate-500 mb-1.5">How did you check the payment? (required)</label>
+            <textarea id="payment-note" value={paymentNote} onChange={(e) => { setPaymentNote(e.target.value); setError(""); }} maxLength={500} rows={2}
+              placeholder="For example: paid $49 in Stripe, subscription shows Trialing. Recorded with your name."
+              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+          </div>
+        )}
         <div>
           <label htmlFor="approve-text" className="block text-xs uppercase tracking-wide text-slate-500 mb-1.5">
             {isAdmin ? "Reason for approving (required)" : "Notes for the admin (optional)"}
@@ -133,7 +143,7 @@ export default function SignupActions({
         <div className="flex gap-3">
           <button
             onClick={approve}
-            disabled={busy || !!slugProblem || (needsPaymentCheck && !paymentChecked) || (isAdmin && !approveText.trim())}
+            disabled={busy || !!slugProblem || (needsPaymentCheck && (!paymentChecked || !paymentNote.trim())) || (isAdmin && !approveText.trim())}
             className="bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
           >
             {busy ? (isAdmin ? "Approving…" : "Sending…") : isAdmin ? "Approve & create club" : "Pre-approve & send to an admin"}

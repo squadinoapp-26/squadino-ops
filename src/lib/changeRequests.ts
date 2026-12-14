@@ -81,6 +81,10 @@ export interface SignupPreApprovePayload {
   // The club's web address as the pre-approver picked it; the admin can change it when they approve.
   slug?: string;
   paymentChecked: boolean;
+  // How the payment was checked (required whenever the box is ticked), and who ticked it: set by the server from the signed-in person, never from the form.
+  paymentNote?: string | null;
+  paymentCheckedByName?: string;
+  paymentCheckedByRole?: string;
   notes: string | null;
 }
 
@@ -112,8 +116,12 @@ export function parseSignupPreApprove(signupId: string, body: unknown, opts: { n
   if (opts.needsPaymentCheck && b.paymentChecked !== true) {
     return { ok: false, error: "Confirm you've checked this signup's payment first." };
   }
+  const paymentNote = cleanReason(b.paymentNote);
+  if (b.paymentChecked === true && !paymentNote) {
+    return { ok: false, error: "Say how you checked the payment (for example, which payment you saw in Stripe)." };
+  }
   const slug = typeof b.slug === "string" && b.slug.trim() ? b.slug.trim() : undefined;
-  return { ok: true, payload: { signupId, ...(slug ? { slug } : {}), paymentChecked: b.paymentChecked === true, notes: cleanReason(b.notes) } };
+  return { ok: true, payload: { signupId, ...(slug ? { slug } : {}), paymentChecked: b.paymentChecked === true, ...(paymentNote ? { paymentNote } : {}), notes: cleanReason(b.notes) } };
 }
 
 /**
@@ -296,4 +304,9 @@ export function requestStatusLabel(type: string, status: string): string {
     if (status === "REJECTED") return "Declined: details unchanged";
   }
   return REQUEST_STATUS_LABELS[status] ?? status;
+}
+
+/** "Payment checked by Jo Smith (Moderator): saw it in Stripe". Used in the Logs and on the signup page, so it always says who. */
+export function paymentCheckLine(by: { name: string; roleLabel: string }, note: string | null | undefined): string {
+  return `Payment checked by ${by.name} (${by.roleLabel})${note ? `: ${note}` : ""}`;
 }
