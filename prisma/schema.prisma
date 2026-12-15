@@ -1,3 +1,10 @@
+// MIRRORED SCHEMA — DO NOT run `prisma db push` or `migrate` from this app.
+// This is squadino-ops, a separate deployment from the main squadino app that
+// reads the SAME Neon database. Squadino owns schema changes; this copy exists
+// only so `prisma generate` produces a correctly-typed client here.
+// After any schema change in squadino, copy prisma/schema.prisma over to this
+// file and re-run `npx prisma generate` — never db push/migrate here.
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
