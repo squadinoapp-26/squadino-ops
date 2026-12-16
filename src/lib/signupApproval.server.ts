@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { isMissingTable } from "@/lib/prismaErrors";
 import { provisionSignup } from "@/lib/signupProvisioning";
 import { recordAudit } from "@/lib/auditLog.server";
 import { normaliseSubdomain, subdomainProblem } from "@/lib/subdomain";
@@ -58,6 +59,10 @@ export async function approveSignup(input: {
   await prisma.signupRequest.update({
     where: { id: input.signupId },
     data: { status: "APPROVED", reviewedAt: new Date(), reviewedByPlatformUserId: input.actor.id },
+  });
+  // Staff may have linked this signup to the old club it replaces before approving: now the new club exists, record which one it is.
+  await prisma.clubLink.updateMany({ where: { signupId: input.signupId, newClubId: null }, data: { newClubId: result.club.id } }).catch((e) => {
+    if (!isMissingTable(e)) console.error("Couldn't attach the new club to its link.", e);
   });
   await recordAudit(input.actor, {
     action: "signup.approve",

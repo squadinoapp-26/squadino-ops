@@ -244,6 +244,8 @@ model Club {
   deactivation         ClubDeactivation?
   billing              ClubBilling?
   gracePeriod          ClubGrace?
+  linksAsOld           ClubLink[]     @relation("ClubLinkOld")
+  linksAsNew           ClubLink[]     @relation("ClubLinkNew")
   paymentSettings      ClubPaymentSettings?
   membershipFee        MembershipFeeSettings?
   holdOffers           HoldOffer[]
@@ -654,8 +656,43 @@ model SignupRequest {
   reviewedByPlatformUserId String?
   reviewedByPlatformUser   PlatformUser?       @relation(fields: [reviewedByPlatformUserId], references: [id])
   rejectionReason          String?
+  returningClub            SignupReturningClub?
+  clubLinks                ClubLink[]
 
   @@map("signup_requests")
+}
+
+// "Are you a returning club?" on the signup form (owner, 2026-12-15): what the customer typed about their OLD club (its name or
+// web address). Kept in its own table, not a column on signup_requests, so the code can deploy before the migration runs.
+// A hint for staff only, never proof of who someone is.
+model SignupReturningClub {
+  signupId  String        @id
+  signup    SignupRequest @relation(fields: [signupId], references: [id], onDelete: Cascade)
+  answer    String
+  createdAt DateTime      @default(now())
+
+  @@map("signup_returning_clubs")
+}
+
+// Staff linking a NEW club's signup to the OLD club it replaces (nothing is copied between them, only a record both club pages show).
+// newClubId is filled in when the signup is approved (or at once if the club already exists). The old club's name is kept as text so
+// the record still reads if the old club is ever deleted.
+model ClubLink {
+  id            String         @id @default(cuid())
+  signupId      String
+  signup        SignupRequest  @relation(fields: [signupId], references: [id], onDelete: Cascade)
+  oldClubId     String?
+  oldClub       Club?          @relation("ClubLinkOld", fields: [oldClubId], references: [id], onDelete: SetNull)
+  oldClubName   String
+  newClubId     String?
+  newClub       Club?          @relation("ClubLinkNew", fields: [newClubId], references: [id], onDelete: SetNull)
+  note          String
+  linkedByName  String
+  linkedByRole  String
+  createdAt     DateTime       @default(now())
+
+  @@unique([signupId, oldClubId])
+  @@map("club_links")
 }
 
 // When a club was deactivated from the platform console, so it can be

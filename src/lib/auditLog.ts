@@ -9,6 +9,8 @@ export const AUDIT_ACTIONS = {
   "signup.approve": "Approved signup",
   "signup.reject": "Rejected signup",
   "signup.preapprove": "Pre-approved signup",
+  "signup.club_linked": "Linked a new signup to the old club it replaces",
+  "club.linked": "Linked an old club to the new account that replaces it",
   "signup.preapprove_declined": "Sent a pre-approved signup back for review",
   "signup.reject_requested": "Asked for a signup to be rejected",
   "signup.reinstate": "Re-instated signup",
