@@ -5,6 +5,7 @@ import { vercelDomainsConfigured } from "@/lib/vercelDomains";
 import ClubSetupPanel from "./ClubSetupPanel";
 import ClubStatusPanel from "./ClubStatusPanel";
 import BillingActionsPanel from "./BillingActionsPanel";
+import { replacedByLine, replacesLine } from "@/lib/clubLinks";
 import { offerStatusLabel } from "@/lib/holdOffers";
 import ClubBillingPanel from "@/components/ClubBillingPanel";
 import { isMissingTable } from "@/lib/prismaErrors";
@@ -91,6 +92,15 @@ export default async function ClubDetailPage({ params, searchParams }: { params:
     if (!isMissingTable(e)) throw e;
     return null;
   });
+  // Old and new clubs linked by staff (a returning customer); missing table = none yet.
+  const clubLinks = await prisma.clubLink.findMany({
+    where: { OR: [{ oldClubId: club.id }, { newClubId: club.id }] },
+    orderBy: { createdAt: "asc" },
+    include: { oldClub: { select: { id: true, name: true } }, newClub: { select: { id: true, name: true } } },
+  }).catch((e) => {
+    if (!isMissingTable(e)) throw e;
+    return [];
+  });
   const billing = await prisma.clubBilling.findUnique({ where: { clubId: club.id } }).catch((e) => {
     if (isMissingTable(e)) return null;
     throw e;
@@ -145,6 +155,23 @@ export default async function ClubDetailPage({ params, searchParams }: { params:
             canManage={canReviewSignups(staff.role)}
             autoSubdomain={vercelDomainsConfigured()}
           />
+        )}
+
+        {clubLinks.length > 0 && (
+          <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-2">
+            <h2 className="font-semibold text-slate-200">Linked clubs</h2>
+            {clubLinks.map((l) => {
+              const thisIsOld = l.oldClubId === club.id;
+              const other = thisIsOld ? l.newClub : l.oldClub;
+              return (
+                <p key={l.id} className="text-sm text-slate-300">
+                  {thisIsOld ? replacedByLine(l.newClub?.name ?? null) : replacesLine(l.oldClubName)}
+                  {other && <> <Link href={`/clubs/${other.id}`} className="text-blue-400 hover:underline">Open →</Link></>}
+                  <span className="block text-xs text-slate-500">{`Linked by ${l.linkedByName} · ${melbourneDate.format(l.createdAt)} · ${l.note}`}</span>
+                </p>
+              );
+            })}
+          </div>
         )}
 
         <ClubBillingPanel billing={billing} />

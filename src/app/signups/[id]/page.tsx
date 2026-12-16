@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import SignupActions from "./SignupActions";
 import SignupEditor from "./SignupEditor";
+import ReturningClubBox from "./ReturningClubBox";
+import { isMissingTable } from "@/lib/prismaErrors";
 import { isDummyPaymentId } from "@/lib/payment";
 import SignupRequestDecision from "@/components/SignupRequestDecision";
 import { pendingEditFor, pendingRequestFor, listSignupHistory } from "@/lib/signupReview.server";
@@ -64,6 +66,16 @@ export default async function SignupDetailPage({ params }: { params: Promise<{ i
       })
     : null;
 
+  // "Are you a returning club?": what the customer typed, and any old club staff have linked this signup to (missing tables = none yet).
+  const returningAnswer = await prisma.signupReturningClub.findUnique({ where: { signupId: signup.id } }).then((r) => r?.answer ?? null).catch((e) => {
+    if (!isMissingTable(e)) throw e;
+    return null;
+  });
+  const links = await prisma.clubLink.findMany({ where: { signupId: signup.id }, orderBy: { createdAt: "asc" } }).catch((e) => {
+    if (!isMissingTable(e)) throw e;
+    return [];
+  });
+
   // The signup as submitted, or as last corrected. Editors get it wrapped in
   // an "Edit details" switch; everyone else just sees it.
   const details = (
@@ -108,6 +120,22 @@ export default async function SignupDetailPage({ params }: { params: Promise<{ i
       </div>
 
       <div className="max-w-3xl mx-auto p-6 space-y-6">
+        {(returningAnswer || links.length > 0 || (canReviewSignups(viewer?.role) && signup.status !== "REJECTED")) && (
+          <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-3">
+            <p className="font-semibold">Returning club?</p>
+            <p className="text-sm text-slate-300">
+              {returningAnswer ? `The customer said they are a returning club. They wrote: “${returningAnswer}”.` : "The customer did not say this is a returning club."}
+            </p>
+            {links.map((l) => (
+              <p key={l.id} className="text-sm rounded-xl bg-slate-900/60 border border-slate-700 p-3">
+                {`Linked to the old club ${l.oldClubName} by ${l.linkedByName} (${PLATFORM_ROLE_LABELS[l.linkedByRole] ?? l.linkedByRole}) · ${when(l.createdAt)} · Reason: ${l.note}`}
+                {l.oldClubId && <> <Link href={`/clubs/${l.oldClubId}`} className="text-blue-400 hover:underline">Open the old club →</Link></>}
+              </p>
+            ))}
+            {canReviewSignups(viewer?.role) && signup.status !== "REJECTED" && <ReturningClubBox signupId={signup.id} answer={returningAnswer} />}
+            <p className="text-xs text-slate-500">Linking only makes a record on both clubs. Nothing is copied between them, and a typed name is a hint, not proof: check before you link.</p>
+          </div>
+        )}
         {signup.status === "PENDING" && canReviewSignups(viewer?.role) && !pending && !pendingEdit ? (
           <SignupEditor
             id={signup.id}
