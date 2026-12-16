@@ -43,7 +43,7 @@ export interface OfferInfo {
 // admin approves on the Approvals page. A hold is never started for the customer: it is an emailed offer
 // that only their "yes" turns into a hold.
 export default function BillingActionsPanel({
-  clubId, clubName, onHold, cancelling, needsApproval, offers, canExtend, holdEndsOn,
+  clubId, clubName, onHold, cancelling, needsApproval, offers, canExtend, holdEndsOn, grace,
 }: {
   clubId: string;
   clubName: string;
@@ -54,6 +54,8 @@ export default function BillingActionsPanel({
   // On hold, still running, and not extended yet.
   canExtend: boolean;
   holdEndsOn: string | null;
+  // Set while the club is inside the 7 days after its subscription ended (read-only for its members).
+  grace: { endsOn: string } | null;
 }) {
   const [months, setMonths] = useState<1 | 2>(1);
   const router = useRouter();
@@ -83,6 +85,34 @@ export default function BillingActionsPanel({
       tone: "ok",
     });
     router.refresh();
+  }
+
+  async function sendComeback() {
+    if (!confirm(`Email ${clubName}'s admins a private link to come back?\n\nThe subscription has ended and the club is read-only until ${grace?.endsOn}. The link opens Stripe's payment page for a new subscription on the plan they had. Nothing is charged until the customer pays.`)) return;
+    setBusy("resume");
+    setMessage(null);
+    const res = await fetch(`/api/clubs/${clubId}/comeback`, { method: "POST" });
+    const data = await res.json().catch(() => ({}));
+    setBusy(null);
+    setMessage(res.ok ? { text: "The come-back link was emailed to the club's admins.", tone: "ok" } : { text: data.error ?? "That didn't work.", tone: "error" });
+    if (res.ok) router.refresh();
+  }
+
+  if (grace) {
+    return (
+      <div className="bg-slate-800 border border-red-800/60 rounded-2xl p-6 space-y-3">
+        <h2 className="font-semibold text-slate-200">Subscription ended: 7 days to come back</h2>
+        <p className="text-sm text-slate-300">
+          The club is read-only until <strong>{grace.endsOn}</strong>. If the customer hasn&apos;t come back by then, the club is switched off (nothing is deleted)
+          and they sign up again as a new account. They were emailed a private link; you can send it again.
+        </p>
+        <button type="button" onClick={sendComeback} disabled={busy !== null}
+          className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
+          {busy ? "Working…" : "Send come-back link"}
+        </button>
+        {message && <p className={`text-sm ${message.tone === "ok" ? "text-green-400" : "text-red-400"}`}>{message.text}</p>}
+      </div>
+    );
   }
 
   const actions: Action[] = onHold ? [...(canExtend ? ["offer_extension" as const] : []), "resume", "cancel"] : cancelling ? ["offer_hold"] : ["offer_hold", "cancel"];

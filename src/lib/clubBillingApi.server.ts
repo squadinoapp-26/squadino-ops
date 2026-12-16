@@ -45,7 +45,7 @@ export async function runFullPackageAction(
 
 export async function runClubBillingAction(
   clubId: string,
-  action: "offer_hold" | "offer_extension" | "resume" | "cancel",
+  action: "offer_hold" | "offer_extension" | "resume" | "cancel" | "send_comeback",
   requestedBy?: string,
   opts: { months?: number } = {},
 ): Promise<void> {

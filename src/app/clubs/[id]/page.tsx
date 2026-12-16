@@ -86,6 +86,11 @@ export default async function ClubDetailPage({ params, searchParams }: { params:
   const deactivatedAt = (await getDeactivationDates([club]))?.get(club.id) ?? null;
   const neverUsed = await isClubNeverUsed(club.id);
   // What Stripe last said about the subscription; the table may not exist yet (database update not run).
+  // The 7 days a cancelled club has to come back (club_grace_periods; missing table = none).
+  const grace = await prisma.clubGrace.findUnique({ where: { clubId: club.id } }).catch((e) => {
+    if (!isMissingTable(e)) throw e;
+    return null;
+  });
   const billing = await prisma.clubBilling.findUnique({ where: { clubId: club.id } }).catch((e) => {
     if (isMissingTable(e)) return null;
     throw e;
@@ -151,6 +156,7 @@ export default async function ClubDetailPage({ params, searchParams }: { params:
             onHold={billing?.packageKey === "hold"}
             cancelling={!!billing?.cancelAtPeriodEnd}
             needsApproval={!canApproveChanges(staff.role)}
+            grace={grace && !grace.closedAt && grace.endsAt > new Date() ? { endsOn: melbourneDate.format(grace.endsAt) } : null}
             canExtend={billing?.packageKey === "hold" && !!billing.holdEndsAt && billing.holdEndsAt > new Date() && !billing.holdExtendedAt}
             holdEndsOn={billing?.holdEndsAt ? melbourneDate.format(billing.holdEndsAt) : null}
             offers={offers.map((o) => ({
