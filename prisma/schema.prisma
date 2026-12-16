@@ -5,7 +5,6 @@
 // After any schema change in squadino, copy prisma/schema.prisma over to this
 // file and re-run `npx prisma generate` — never db push/migrate here.
 
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -244,6 +243,7 @@ model Club {
   faceProfiles         FaceProfile[]
   deactivation         ClubDeactivation?
   billing              ClubBilling?
+  gracePeriod          ClubGrace?
   paymentSettings      ClubPaymentSettings?
   membershipFee        MembershipFeeSettings?
   holdOffers           HoldOffer[]
@@ -677,6 +677,19 @@ model ClubDeactivation {
 // cancel), kept up to date by POST /api/billing/sync, which the marketing site's Stripe webhook
 // calls. Shown on the club page in the ops app. Kept out of the clubs table on purpose: a new
 // column there would break every club query if the code deployed before `db-sync.cmd` ran.
+// The 7 days a club whose subscription ended keeps to come back (owner, 2026-12-15): read-only while it runs, then the
+// club is switched off for good (closedAt). One row per club; nothing is ever deleted.
+model ClubGrace {
+  clubId    String    @id
+  club      Club      @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  startedAt DateTime  @default(now())
+  endsAt    DateTime
+  closedAt  DateTime?
+  reason    String?
+
+  @@map("club_grace_periods")
+}
+
 model ClubBilling {
   clubId            String    @id
   club              Club      @relation(fields: [clubId], references: [id], onDelete: Cascade)
