@@ -32,7 +32,7 @@ export default function SearchableList({
         onChange={(e) => setQuery(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="w-full mt-4 mb-3 bg-slate-900 border border-slate-600 rounded-xl px-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+        className="w-full mt-4 mb-3 bg-slate-900 border border-slate-600 rounded-xl px-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
       />
       <List className={listClassName}>{shown.map((i) => <Fragment key={i.id}>{i.node}</Fragment>)}</List>
       {shown.length === 0 && <p className="text-sm text-slate-500 py-4 text-center">{emptyText}</p>}

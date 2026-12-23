@@ -76,7 +76,7 @@ export default async function PlatformLogsPage({
             maxLength={200}
             placeholder="Search by club name, staff name, username, email, web address, date or reason…"
             aria-label="Search the Logs"
-            className="flex-1 min-w-0 bg-slate-900 border border-slate-700 focus:border-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none"
+            className="flex-1 min-w-0 bg-slate-900 border border-slate-700 focus:border-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <button type="submit" className="bg-blue-600 hover:bg-blue-500 text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">
             Search
@@ -92,7 +92,7 @@ export default async function PlatformLogsPage({
           <label className="text-xs text-slate-400 space-y-1">
             <span className="block">Task</span>
             <select name="task" defaultValue={task} aria-label="Task"
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-slate-500 max-w-xs">
+              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-slate-500 max-w-xs">
               <option value="">Any task</option>
               {taskOptions().map((g) => (
                 <optgroup key={g.group} label={g.group}>
@@ -104,12 +104,12 @@ export default async function PlatformLogsPage({
           <label className="text-xs text-slate-400 space-y-1">
             <span className="block">From date</span>
             <input type="date" name="from" defaultValue={from} aria-label="From date"
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-slate-500 [color-scheme:dark]" />
+              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-slate-500 [color-scheme:dark]" />
           </label>
           <label className="text-xs text-slate-400 space-y-1">
             <span className="block">To date</span>
             <input type="date" name="to" defaultValue={to} aria-label="To date"
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-slate-500 [color-scheme:dark]" />
+              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-slate-500 [color-scheme:dark]" />
           </label>
         </div>
         <p className="text-xs text-slate-500">
