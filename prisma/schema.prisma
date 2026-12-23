@@ -2385,3 +2385,25 @@ model IntegrationKey {
   @@index([clubId])
   @@map("integration_keys")
 }
+
+// Who read a chat room that has a member under 18 without being in it (a parent/guardian or a club moderator).
+// One row per reader, room and UTC day (the count goes up), so a page that refreshes does not fill the table.
+// Names are copied, not linked, and there are no foreign keys: the line must still read after a person or room is removed. Never edited or deleted by code.
+model ChatReadLog {
+  id         String   @id @default(cuid())
+  clubId     String
+  groupId    String
+  groupName  String
+  readerId   String
+  readerName String
+  readerRole String
+  kind       String   // "guardian" | "moderator"
+  day        String   // UTC date, YYYY-MM-DD
+  firstAt    DateTime @default(now())
+  lastAt     DateTime @default(now())
+  reads      Int      @default(1)
+
+  @@unique([groupId, readerId, day])
+  @@index([clubId, lastAt])
+  @@map("chat_read_logs")
+}
