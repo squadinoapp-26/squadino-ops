@@ -103,7 +103,7 @@ export default async function SignupDetailPage({ params }: { params: Promise<{ i
   return (
     <div className="min-h-screen bg-slate-900 text-white">
       <div className="border-b border-slate-800 px-6 py-4 flex items-center gap-4">
-        <Link href="/signups" className="text-slate-500 hover:text-white text-sm">← Back</Link>
+        <Link href="/signups" className="text-slate-500 hover:text-white text-sm inline-flex items-center min-h-6 pointer-coarse:min-h-11">← Back</Link>
         <h1 className="font-bold text-lg">{signup.clubName}</h1>
         <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full font-mono uppercase">{signup.status}</span>
         {pending && (
@@ -115,7 +115,7 @@ export default async function SignupDetailPage({ params }: { params: Promise<{ i
           <span className="text-xs px-2 py-0.5 rounded-full bg-amber-900 text-amber-300">Correction waiting for an admin</span>
         )}
         {canViewLogs(viewer?.role) && (
-          <Link href={`/logs?item=${signup.id}`} className="ml-auto text-sm text-slate-400 hover:text-white">History →</Link>
+          <Link href={`/logs?item=${signup.id}`} className="ml-auto inline-flex items-center min-h-6 pointer-coarse:min-h-11 text-sm text-slate-400 hover:text-white">History →</Link>
         )}
       </div>
 

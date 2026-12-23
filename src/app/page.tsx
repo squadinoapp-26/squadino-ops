@@ -29,7 +29,7 @@ const melbourneDate = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Me
 const VERSION_BADGE: Record<string, string> = {
   PRO: "bg-purple-900 text-purple-300",
   BASIC: "bg-blue-900 text-blue-300",
-  FREE: "bg-slate-700 text-slate-400",
+  FREE: "bg-slate-700 text-slate-300",
 };
 
 export default async function OpsDashboard() {
@@ -134,7 +134,7 @@ export default async function OpsDashboard() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-white">
-      <div className="border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+      <div className="border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="text-2xl">⚡</span>
           <div>
@@ -142,7 +142,7 @@ export default async function OpsDashboard() {
             <p className="text-xs text-slate-400">Management Console</p>
           </div>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link href="/signups" className="text-sm text-slate-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-slate-800 transition-colors">
             Signups
             {pendingSignups > 0 && <span className="ml-2 rounded-full bg-amber-900 px-2 py-0.5 text-xs font-bold text-amber-300">{pendingSignups}</span>}
@@ -180,7 +180,7 @@ export default async function OpsDashboard() {
                   {pendingSignups > 0 ? "Check the payment, pick the club’s web address and approve, so they can get started." : "New signups from the website appear here as soon as they come in."}
                 </p>
               </div>
-              <Link href="/signups" className="bg-amber-600 hover:bg-amber-500 text-sm font-semibold px-4 py-2 rounded-xl transition-colors whitespace-nowrap">
+              <Link href="/signups" className="bg-amber-700 hover:bg-amber-600 text-sm font-semibold px-4 py-2 rounded-xl transition-colors whitespace-nowrap">
                 {pendingSignups > 0 ? "Review signups →" : "Signups →"}
               </Link>
             </div>
@@ -347,7 +347,7 @@ export default async function OpsDashboard() {
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold">{club.name}</h3>
                     <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full font-mono">{club.code}</span>
-                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${VERSION_BADGE[club.appVersion] ?? "bg-slate-700 text-slate-400"}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${VERSION_BADGE[club.appVersion] ?? "bg-slate-700 text-slate-300"}`}>
                       {club.appVersion}
                     </span>
                     {!club.active && <span className="text-xs bg-red-900 text-red-300 px-2 py-0.5 rounded-full">Inactive</span>}

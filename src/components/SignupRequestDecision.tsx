@@ -82,7 +82,7 @@ export default function SignupRequestDecision(props: Props) {
         {props.kind === "preapprove-request" && (
           <>
             <button type="button" disabled={!ready} onClick={() => decide("approve", "approve", { slug })}
-              className={`${button} bg-green-600 hover:bg-green-700 text-white`}>
+              className={`${button} bg-green-700 hover:bg-green-800 text-white`}>
               {busy === "approve" ? "Creating club…" : "Approve & create club"}
             </button>
             <button type="button" disabled={!ready} onClick={() => decide("sendback", "reject")}
@@ -94,7 +94,7 @@ export default function SignupRequestDecision(props: Props) {
         {props.kind === "edit-request" && (
           <>
             <button type="button" disabled={!ready} onClick={() => decide("approve", "approve")}
-              className={`${button} bg-green-600 hover:bg-green-700 text-white`}>
+              className={`${button} bg-green-700 hover:bg-green-800 text-white`}>
               {busy === "approve" ? "Saving…" : "Approve correction"}
             </button>
             <button type="button" disabled={!ready} onClick={() => decide("decline", "reject")}

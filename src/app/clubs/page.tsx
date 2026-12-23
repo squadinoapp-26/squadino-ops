@@ -27,7 +27,7 @@ export default async function ClubAccountsPage({
   return (
     <div className="min-h-screen bg-slate-900 text-white">
       <div className="border-b border-slate-800 px-6 py-4 flex items-center gap-4">
-        <Link href="/" className="text-slate-500 hover:text-white text-sm">← Back</Link>
+        <Link href="/" className="text-slate-500 hover:text-white text-sm inline-flex items-center min-h-6 pointer-coarse:min-h-11">← Back</Link>
         <h1 className="font-bold text-lg">Manage accounts</h1>
         {canManageClients(staff.role) && (
         <Link href="/clubs/new"
@@ -66,20 +66,20 @@ export default async function ClubAccountsPage({
                 : <div className="w-12 h-12 rounded-xl bg-blue-700 flex items-center justify-center text-lg font-bold">{club.name.charAt(0)}</div>}
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-semibold">{club.name}</h3>
+                  <h2 className="font-semibold">{club.name}</h2>
                   <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full font-mono">{club.code}</span>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                     club.appVersion === "PRO" ? "bg-purple-900 text-purple-300" :
                     club.appVersion === "BASIC" ? "bg-blue-900 text-blue-300" :
-                    club.appVersion === "COACH" ? "bg-teal-900 text-teal-300" : "bg-slate-700 text-slate-500"
+                    club.appVersion === "COACH" ? "bg-teal-900 text-teal-300" : "bg-slate-700 text-slate-300"
                   }`}>{club.appVersion}</span>
                   {!club.active && <span className="text-xs bg-red-900 text-red-300 px-2 py-0.5 rounded-full">Inactive</span>}
                   {club.subdomainReady
                     ? <span className="text-xs bg-green-900 text-green-300 px-2 py-0.5 rounded-full">Subdomain live</span>
-                    : <span className="text-xs bg-slate-700 text-slate-500 px-2 py-0.5 rounded-full">Subdomain not ready</span>}
+                    : <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full">Subdomain not ready</span>}
                   <span title={plan.packageHint || undefined} className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                     plan.packageTone === "ok" ? "bg-indigo-900 text-indigo-300" :
-                    plan.packageTone === "warn" ? "bg-amber-900 text-amber-300" : "bg-slate-700 text-slate-400"
+                    plan.packageTone === "warn" ? "bg-amber-900 text-amber-300" : "bg-slate-700 text-slate-300"
                   }`}>{plan.packageLabel}</span>
                   {plan.overrideLabel && <span className="text-xs bg-cyan-900 text-cyan-300 px-2 py-0.5 rounded-full font-medium">{plan.overrideLabel}</span>}
                 </div>

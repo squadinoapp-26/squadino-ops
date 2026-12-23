@@ -59,7 +59,7 @@ export default function ClubPresencePanel({
             <p className="text-sm text-amber-100">{blockedText(watch.holder)} They can keep working unless you take over.</p>
           </div>
           <button type="button" onClick={takeOver} disabled={busy}
-            className="bg-amber-600 hover:bg-amber-500 disabled:opacity-60 text-white font-semibold px-4 py-2 rounded-lg text-sm pointer-coarse:min-h-11">
+            className="bg-amber-700 hover:bg-amber-600 disabled:opacity-60 text-white font-semibold px-4 py-2 rounded-lg text-sm pointer-coarse:min-h-11">
             {busy ? "Taking over…" : "Take over"}
           </button>
         </div>

@@ -23,7 +23,7 @@ export default function RetryButton({ id }: { id: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <button type="button" onClick={run} disabled={busy} className="bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-xl">
+      <button type="button" onClick={run} disabled={busy} className="bg-amber-700 hover:bg-amber-800 disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-xl">
         {busy ? "Finishing…" : "Finish the ones not done"}
       </button>
       {message && <span className="text-sm text-slate-300" role="status">{message}</span>}

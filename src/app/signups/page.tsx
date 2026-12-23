@@ -38,7 +38,7 @@ export default async function PendingSignupsPage() {
   return (
     <div className="min-h-screen bg-slate-900 text-white">
       <div className="border-b border-slate-800 px-6 py-4 flex items-center gap-4">
-        <Link href="/" className="text-slate-500 hover:text-white text-sm">← Back</Link>
+        <Link href="/" className="text-slate-500 hover:text-white text-sm inline-flex items-center min-h-6 pointer-coarse:min-h-11">← Back</Link>
         <h1 className="font-bold text-lg">Pending Signups</h1>
       </div>
 
@@ -52,7 +52,7 @@ export default async function PendingSignupsPage() {
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-semibold">{s.clubName}</h3>
+                  <h2 className="font-semibold">{s.clubName}</h2>
                   <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full font-mono uppercase">{s.packageKey}</span>
                   {correctionIds.has(s.id) && (
                     <span className="text-xs bg-amber-900 text-amber-300 px-2 py-0.5 rounded-full">Correction waiting for an admin</span>

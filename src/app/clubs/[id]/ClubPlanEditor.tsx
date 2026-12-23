@@ -115,7 +115,7 @@ export default function ClubPlanEditor({
         <label htmlFor="club-package" className="block text-sm font-medium text-slate-300 mb-1">Package</label>
         <div className="flex gap-2">
           <select id="club-package" value={packageId} onChange={(e) => setPackageId(e.target.value)}
-            className="flex-1 bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            className="flex-1 min-w-0 bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="">No package</option>
             {packages.map((p) => (
               <option key={p.id} value={p.id}>
@@ -144,7 +144,7 @@ export default function ClubPlanEditor({
           <input id="club-user-cap-override" type="number" min={1} value={overrideInput}
             onChange={(e) => setOverrideInput(e.target.value)}
             placeholder="No override — use plan limit"
-            className="flex-1 bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            className="flex-1 min-w-0 bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <button type="button" onClick={saveOverride} disabled={savingOverride}
             className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-xl whitespace-nowrap">
             {savingOverride ? "Sending…" : needsApproval ? "Request" : "Save"}
