@@ -70,8 +70,8 @@ export default function ForgotPasswordPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">Email</label>
-                <input type="email" required autoFocus value={email} autoComplete="email"
+                <label htmlFor="forgot-email" className="block text-sm font-medium text-slate-300 mb-1">Email</label>
+                <input id="forgot-email" type="email" required autoFocus value={email} autoComplete="email"
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </div>

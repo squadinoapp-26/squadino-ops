@@ -22,7 +22,7 @@ export default function ClubBlocked({
   return (
     <div className="min-h-screen bg-slate-900 text-white">
       <div className="border-b border-slate-800 px-6 py-4 flex items-center gap-4">
-        <Link href="/clubs" className="text-slate-300 hover:text-white text-sm">← Back</Link>
+        <Link href="/clubs" className="text-slate-300 hover:text-white text-sm inline-flex items-center min-h-6 pointer-coarse:min-h-11">← Back</Link>
         <div className="flex items-center gap-3">
           <h1 className="font-bold text-lg">{clubName}</h1>
           <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full font-mono">{clubCode}</span>

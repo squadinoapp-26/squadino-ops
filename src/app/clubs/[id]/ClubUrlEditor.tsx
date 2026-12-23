@@ -78,7 +78,7 @@ export default function ClubUrlEditor({
         <div className="flex items-center gap-2">
           <input id="club-slug" value={slug}
             onChange={(e) => setSlug(e.target.value.toLowerCase())}
-            className="flex-1 bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            className="flex-1 min-w-0 bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <span className="text-sm text-slate-500 whitespace-nowrap">.squadino.com</span>
           <button type="button" onClick={saveSlug} disabled={savingSlug || slug === initialSlug}
             className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-xl whitespace-nowrap">
@@ -100,7 +100,7 @@ export default function ClubUrlEditor({
           </p>
         </div>
         <button type="button" onClick={toggleReady} disabled={savingReady}
-          role="switch" aria-checked={ready}
+          role="switch" aria-checked={ready} aria-label="Subdomain is live"
           className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors shrink-0 ${ready ? "bg-blue-600" : "bg-slate-600"} disabled:opacity-50`}>
           <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${ready ? "translate-x-5" : "translate-x-0.5"}`} />
         </button>
@@ -115,7 +115,7 @@ export default function ClubUrlEditor({
         <div className="flex items-center gap-2">
           <input id="club-custom-domain" value={customDomain} onChange={(e) => setCustomDomain(e.target.value)}
             placeholder="e.g. app.theirclub.com.au"
-            className="flex-1 bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            className="flex-1 min-w-0 bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <button type="button" onClick={saveDomain} disabled={savingDomain || customDomain === (initialCustomDomain ?? "")}
             className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-xl whitespace-nowrap">
             {savingDomain ? "Saving…" : "Save"}

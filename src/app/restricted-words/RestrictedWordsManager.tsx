@@ -83,7 +83,7 @@ export default function RestrictedWordsManager({ words, canManage }: { words: Ro
               {w.word}
               {canManage && w.id && (
                 <button type="button" onClick={() => remove(w)} disabled={busy !== null} aria-label={`Remove ${w.word}`}
-                  className="text-slate-500 hover:text-red-400 disabled:opacity-50 px-1.5 leading-none">
+                  className="inline-flex items-center justify-center min-w-6 min-h-6 pointer-coarse:min-w-11 pointer-coarse:min-h-11 text-slate-500 hover:text-red-400 disabled:opacity-50 px-1.5 leading-none">
                   {busy === w.id ? "…" : "×"}
                 </button>
               )}

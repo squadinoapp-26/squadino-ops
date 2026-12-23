@@ -144,7 +144,7 @@ export default function SignupActions({
           <button
             onClick={approve}
             disabled={busy || !!slugProblem || (needsPaymentCheck && (!paymentChecked || !paymentNote.trim())) || (isAdmin && !approveText.trim())}
-            className="bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
+            className="bg-green-700 hover:bg-green-800 disabled:opacity-60 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
           >
             {busy ? (isAdmin ? "Approving…" : "Sending…") : isAdmin ? "Approve & create club" : "Pre-approve & send to an admin"}
           </button>

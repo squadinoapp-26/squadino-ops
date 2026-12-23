@@ -119,9 +119,9 @@ export default async function ClubDetailPage({ params, searchParams }: { params:
 
   return (
     <div className="min-h-screen bg-slate-900 text-white">
-      <div className="border-b border-slate-800 px-6 py-4 flex items-center gap-4">
-        <Link href="/" className="text-slate-400 hover:text-white text-sm">← Back</Link>
-        <div className="flex items-center gap-3">
+      <div className="border-b border-slate-800 px-6 py-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Link href="/" className="text-slate-400 hover:text-white text-sm inline-flex items-center min-h-6 pointer-coarse:min-h-11">← Back</Link>
+        <div className="flex flex-wrap items-center gap-3">
           {club.logoUrl && <img src={club.logoUrl} alt={club.name} className="w-8 h-8 rounded-lg object-cover" />}
           <h1 className="font-bold text-lg">{club.name}</h1>
           <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full font-mono">{club.code}</span>

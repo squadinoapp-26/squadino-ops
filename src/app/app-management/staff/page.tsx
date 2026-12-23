@@ -19,7 +19,7 @@ export default async function StaffPage() {
   return (
     <div className="min-h-screen bg-slate-900 text-white">
       <div className="border-b border-slate-800 px-6 py-4 flex items-center gap-4">
-        <Link href="/app-management" className="text-slate-400 hover:text-white text-sm">← Back</Link>
+        <Link href="/app-management" className="text-slate-400 hover:text-white text-sm inline-flex items-center min-h-6 pointer-coarse:min-h-11">← Back</Link>
         <h1 className="font-bold text-lg">Staff</h1>
         <SignOutButton className="ml-auto text-sm text-slate-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-slate-800 transition-colors" />
       </div>

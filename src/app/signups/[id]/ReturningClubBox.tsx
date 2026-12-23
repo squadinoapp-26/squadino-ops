@@ -47,7 +47,7 @@ export default function ReturningClubBox({ signupId, answer }: { signupId: strin
       <div className="flex gap-2">
         <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search for the old club by name, code or web address" maxLength={80}
           placeholder="Old club's name, code or web address"
-          className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+          className="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
         <button type="button" onClick={search} className="bg-slate-700 hover:bg-slate-600 text-sm font-semibold px-4 py-2 rounded-xl">Search</button>
       </div>
       {found && found.length === 0 && <p className="text-sm text-slate-400">No club matched. Try a shorter name.</p>}
@@ -72,7 +72,7 @@ export default function ReturningClubBox({ signupId, answer }: { signupId: strin
             placeholder="For example: same owner email as the old club's admin. Recorded with your name."
             className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
           <button type="button" onClick={link} disabled={busy || !note.trim()}
-            className="bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white text-sm font-semibold px-4 py-2 rounded-xl">
+            className="bg-green-700 hover:bg-green-800 disabled:opacity-60 text-white text-sm font-semibold px-4 py-2 rounded-xl">
             {busy ? "Linking…" : `Link to ${picked.name}`}
           </button>
         </div>

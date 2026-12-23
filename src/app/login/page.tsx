@@ -38,13 +38,13 @@ export default function PlatformLoginPage() {
           <p className="text-slate-400 text-sm">Platform staff sign in</p>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">Email</label>
-          <input type="email" required autoFocus value={email} onChange={e => setEmail(e.target.value)}
+          <label htmlFor="login-email" className="block text-sm font-medium text-slate-300 mb-1">Email</label>
+          <input id="login-email" type="email" required autoFocus value={email} onChange={e => setEmail(e.target.value)}
             className="w-full bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1">Password</label>
-          <input type="password" required value={password} onChange={e => setPassword(e.target.value)}
+          <label htmlFor="login-password" className="block text-sm font-medium text-slate-300 mb-1">Password</label>
+          <input id="login-password" type="password" required value={password} onChange={e => setPassword(e.target.value)}
             className="w-full bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         {error && <p className="text-red-400 text-sm">{error}</p>}
@@ -53,7 +53,7 @@ export default function PlatformLoginPage() {
           {loading ? "Signing in…" : "Sign In"}
         </button>
         <p className="text-center text-sm text-slate-400">
-          <Link href="/forgot-password" className="text-blue-400 hover:underline font-medium">Forgot password?</Link>
+          <Link href="/forgot-password" className="inline-flex items-center min-h-6 pointer-coarse:min-h-11 text-blue-400 hover:underline font-medium">Forgot password?</Link>
         </p>
         {/* This console is for platform staff only — club members who land
             here (mistyped URL, old link, etc.) need a way back to the app. */}

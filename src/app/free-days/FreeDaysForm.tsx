@@ -188,7 +188,7 @@ export default function FreeDaysForm({
           <button type="button" disabled={chosen.size === 0} onClick={() => setChosen(new Set())}
             className="text-sm text-slate-300 hover:text-white underline disabled:opacity-50 px-2 py-2">Clear selection</button>
           <label className="ml-auto flex items-center gap-2 text-sm text-slate-300">
-            <input type="checkbox" checked={showInactive} onChange={(e) => setShowInactive(e.target.checked)} />
+            <input type="checkbox" className="h-6 w-6" checked={showInactive} onChange={(e) => setShowInactive(e.target.checked)} />
             Show switched-off clubs
           </label>
         </div>
@@ -199,7 +199,7 @@ export default function FreeDaysForm({
         <div role="group" aria-label="Clubs" className="max-h-96 overflow-y-auto space-y-1.5 pr-1">
           {shown.map((c) => (
             <label key={c.id} className={`flex items-start gap-3 rounded-xl border px-3 py-2 ${chosen.has(c.id) ? "border-blue-500 bg-blue-950/40" : "border-slate-700 bg-slate-900/40"} ${c.active ? "cursor-pointer" : "opacity-60"}`}>
-              <input type="checkbox" className="mt-1" checked={chosen.has(c.id)} disabled={!c.active} onChange={() => toggleClub(c.id)} aria-label={`Choose ${c.name}`} />
+              <input type="checkbox" className="mt-1 h-6 w-6" checked={chosen.has(c.id)} disabled={!c.active} onChange={() => toggleClub(c.id)} aria-label={`Choose ${c.name}`} />
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{c.name}</span>
@@ -255,7 +255,7 @@ export default function FreeDaysForm({
                 : `You are about to send an admin a request to give ${chosenClubs.length} club${chosenClubs.length === 1 ? "" : "s"} ${daysWord(dates.length)} free (${describeFreeDates(dates)}). Nothing changes until they approve it.`}
             </p>
             <div className="flex gap-3">
-              <button type="button" disabled={busy} onClick={submit} className="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white font-semibold px-5 py-2 rounded-xl">
+              <button type="button" disabled={busy} onClick={submit} className="bg-green-700 hover:bg-green-800 disabled:opacity-50 text-white font-semibold px-5 py-2 rounded-xl">
                 {busy ? "Working…" : canApprove ? "Yes, give the free days and email the clubs" : "Yes, send for approval"}
               </button>
               <button type="button" disabled={busy} onClick={() => setConfirming(false)} className="bg-slate-700 hover:bg-slate-600 text-sm font-semibold px-5 py-2 rounded-xl">Go back</button>

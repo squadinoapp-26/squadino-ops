@@ -20,7 +20,7 @@ const COPY: Record<Action, { label: string; confirm: string; tone: string; done:
   resume: {
     label: "End hold (back to full plan)",
     confirm: "End the hold now? The club goes back to its old plan and price, with all its features. If it was a yearly plan, Stripe starts a new year now and takes any left-over credit off the charge.",
-    tone: "bg-green-600 hover:bg-green-700",
+    tone: "bg-green-700 hover:bg-green-800",
     done: "Done. Stripe confirms in a moment and the club follows.",
   },
   cancel: {

@@ -70,12 +70,12 @@ export default function NewClubForm({ packages }: { packages: PlanPackage[] }) {
         <h2 className="font-semibold text-slate-200">Organisation</h2>
 
         <Field label="Organisation name" required>
-          <input value={name} onChange={(e) => handleNameChange(e.target.value)} required
+          <input aria-label="Organisation name" value={name} onChange={(e) => handleNameChange(e.target.value)} required
             className="input" placeholder="e.g. Wantirna Tennis Club" />
         </Field>
 
         <Field label="Type">
-          <select value={orgType} onChange={(e) => setOrgType(e.target.value)} className="input">
+          <select aria-label="Type" value={orgType} onChange={(e) => setOrgType(e.target.value)} className="input">
             {ORG_TYPES.map((t) => <option key={t}>{t}</option>)}
           </select>
         </Field>
@@ -97,7 +97,7 @@ export default function NewClubForm({ packages }: { packages: PlanPackage[] }) {
 
         <Field label="Subdomain" required>
           <div className="flex items-center gap-2">
-            <input value={slug} onChange={(e) => { setSlug(slugify(e.target.value)); setSlugTouched(true); }} required
+            <input aria-label="Subdomain" value={slug} onChange={(e) => { setSlug(slugify(e.target.value)); setSlugTouched(true); }} required
               className="input flex-1" placeholder="wantirnatc" />
             <span className="text-sm text-slate-500 whitespace-nowrap">.squadino.com</span>
           </div>
@@ -111,7 +111,7 @@ export default function NewClubForm({ packages }: { packages: PlanPackage[] }) {
 
         {packages.length > 0 && (
           <Field label="Package">
-            <select value={packageId} onChange={(e) => setPackageId(e.target.value)} className="input">
+            <select aria-label="Package" value={packageId} onChange={(e) => setPackageId(e.target.value)} className="input">
               <option value="">No package</option>
               {packages.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -129,10 +129,10 @@ export default function NewClubForm({ packages }: { packages: PlanPackage[] }) {
           They&apos;ll get an email with a link to set their own password before they can sign in.
         </p>
         <Field label="Owner name" required>
-          <input value={ownerName} onChange={(e) => setOwnerName(e.target.value)} required className="input" />
+          <input aria-label="Owner name" value={ownerName} onChange={(e) => setOwnerName(e.target.value)} required className="input" />
         </Field>
         <Field label="Owner email" required>
-          <input type="email" value={ownerEmail} onChange={(e) => setOwnerEmail(e.target.value)} required className="input" />
+          <input aria-label="Owner email" type="email" value={ownerEmail} onChange={(e) => setOwnerEmail(e.target.value)} required className="input" />
         </Field>
       </div>
 

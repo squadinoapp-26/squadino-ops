@@ -67,13 +67,13 @@ export default function StaffManager({ initialUsers, currentUserId }: { initialU
       <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-3">
         {users.map(user => (
           <div key={user.id} className="py-2 border-b border-slate-700 last:border-0 space-y-2">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-blue-700 flex items-center justify-center text-sm font-bold shrink-0">{user.name.charAt(0)}</div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium">{user.name}{user.id === currentUserId && <span className="text-xs text-slate-500"> (you)</span>}</p>
                 <p className="text-xs text-slate-400 truncate">{user.email}</p>
               </div>
-              <select value={user.role} disabled={user.id === currentUserId} onChange={e => changeRole(user, e.target.value)}
+              <select aria-label={`Role for ${user.name}`} value={user.role} disabled={user.id === currentUserId} onChange={e => changeRole(user, e.target.value)}
                 className="bg-slate-700 border border-slate-600 text-white rounded-lg px-2 py-1.5 text-xs disabled:opacity-50">
                 {ROLES.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
               </select>
@@ -98,13 +98,13 @@ export default function StaffManager({ initialUsers, currentUserId }: { initialU
       <form onSubmit={handleAdd} className="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-4">
         <h2 className="font-semibold text-sm text-slate-200">Add Staff</h2>
         <div className="grid grid-cols-2 gap-3">
-          <input type="text" required placeholder="Name" value={name} onChange={e => setName(e.target.value)}
+          <input aria-label="Name" type="text" required placeholder="Name" value={name} onChange={e => setName(e.target.value)}
             className="bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <input type="email" required placeholder="Email" value={email} onChange={e => setEmail(e.target.value)}
+          <input aria-label="Email" type="email" required placeholder="Email" value={email} onChange={e => setEmail(e.target.value)}
             className="bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <input type="password" required minLength={12} placeholder="Temporary password" value={password} onChange={e => setPassword(e.target.value)}
+          <input aria-label="Temporary password" type="password" required minLength={12} placeholder="Temporary password" value={password} onChange={e => setPassword(e.target.value)}
             className="bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <select value={role} onChange={e => setRole(e.target.value)}
+          <select aria-label="Role" value={role} onChange={e => setRole(e.target.value)}
             className="bg-slate-700 border border-slate-600 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             {ROLES.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
           </select>
