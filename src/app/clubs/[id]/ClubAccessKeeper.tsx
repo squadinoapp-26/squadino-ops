@@ -9,6 +9,27 @@ import { HEARTBEAT_MS, IDLE_LIMIT_MS, endReasonText, type EndReason } from "@/li
 // from a screen that is no longer theirs. The server refuses their changes anyway (423): this is only the kind way of telling them.
 export default function ClubAccessKeeper({ clubId, viewId }: { clubId: string; viewId: string }) {
   const [ended, setEnded] = useState<EndReason | null>(null);
+  const endedDialogRef = useRef<HTMLDivElement | null>(null);
+
+  // When the "no longer open for you" box appears, move keyboard focus into it and keep Tab inside it, so the page
+  // behind (which has been switched off for this person) cannot be reached.
+  useEffect(() => {
+    if (!ended) return;
+    const box = endedDialogRef.current;
+    const items = () => Array.from(box?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []);
+    items()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const list = items();
+      if (list.length === 0) return;
+      const first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!box?.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [ended]);
   const endedRef = useRef(false);
   const touched = useRef(true); // opening the page counts as activity
   const viewRef = useRef(viewId); // the page's marker changes each time the server draws it; the latest one is the one to release
@@ -81,7 +102,7 @@ export default function ClubAccessKeeper({ clubId, viewId }: { clubId: string; v
         away for {IDLE_LIMIT_MS / 60_000} minutes.
       </p>
       {ended && (
-        <div role="alertdialog" aria-modal="true" aria-labelledby="access-ended-title"
+        <div ref={endedDialogRef} role="alertdialog" aria-modal="true" aria-labelledby="access-ended-title"
           className="fixed inset-0 z-50 bg-slate-900/95 flex items-center justify-center p-6">
           <div className="bg-slate-800 border border-slate-600 rounded-2xl p-6 max-w-md w-full space-y-4">
             <h2 id="access-ended-title" className="font-semibold text-lg">This account is no longer open for you</h2>

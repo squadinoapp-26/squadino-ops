@@ -15,7 +15,7 @@ type Form = Omit<SignupEditData, "appVersion" | "estimatedUsers" | "trialDays" |
   contactPhone: string;
 };
 
-const inputClass = "w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-slate-500";
+const inputClass = "w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-slate-500";
 
 // Wraps the signup's read-only details (passed as children) with an "Edit
 // details" button that swaps them for a form. Saving sends the form's values

@@ -57,7 +57,7 @@ export default function SignupRequestDecision(props: Props) {
           <div className="flex items-center rounded-lg bg-slate-900 border border-slate-700 focus-within:border-slate-500">
             <input value={subdomain} onChange={(e) => { setSubdomain(e.target.value); setError(""); }} onBlur={() => setSubdomain(slug)}
               spellCheck={false} autoCapitalize="none"
-              className="flex-1 min-w-0 bg-transparent px-3 py-1.5 text-sm font-mono focus:outline-none" />
+              className="flex-1 min-w-0 bg-transparent px-3 py-1.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
             <span className="pr-3 text-xs font-mono text-slate-500">.{props.rootDomain}</span>
           </div>
           {slugProblem && <p className="text-xs text-red-400 mt-1">{slugProblem}</p>}
