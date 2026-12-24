@@ -136,7 +136,7 @@ export default async function OpsDashboard() {
     <div className="min-h-screen bg-slate-900 text-white">
       <div className="border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="text-2xl">⚡</span>
+          <span aria-hidden="true" className="text-2xl">⚡</span>
           <div>
             <h1 className="font-bold text-lg">SQUADINO Ops</h1>
             <p className="text-xs text-slate-400">Management Console</p>
@@ -367,7 +367,7 @@ export default async function OpsDashboard() {
           <div className="space-y-3">
             {clubs.length === 0 && (
               <div className="text-center py-16 text-slate-500">
-                <p className="text-4xl mb-3">🏟️</p>
+                <p aria-hidden="true" className="text-4xl mb-3">🏟️</p>
                 <p className="font-medium">No clubs yet.</p>
               </div>
             )}
