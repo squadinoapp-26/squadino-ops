@@ -85,7 +85,7 @@ export default function ClubUrlEditor({
             {savingSlug ? "Saving…" : "Save"}
           </button>
         </div>
-        {slugError && <p className="text-red-400 text-sm mt-1.5">{slugError}</p>}
+        {slugError && <p role="alert" className="text-red-400 text-sm mt-1.5">{slugError}</p>}
         <p className="text-xs text-slate-500 mt-1.5">
           Add the matching DNS record + Vercel domain for <span className="font-mono">{slug || "…"}.squadino.com</span> before
           turning &ldquo;Subdomain is live&rdquo; on below — otherwise members get bounced to a dead subdomain.
@@ -121,7 +121,7 @@ export default function ClubUrlEditor({
             {savingDomain ? "Saving…" : "Save"}
           </button>
         </div>
-        {domainError && <p className="text-red-400 text-sm mt-1.5">{domainError}</p>}
+        {domainError && <p role="alert" className="text-red-400 text-sm mt-1.5">{domainError}</p>}
       </div>
     </div>
   );

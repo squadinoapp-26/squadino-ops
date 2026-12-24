@@ -102,7 +102,7 @@ function Row({ item, isAdmin }: { item: ExtraMemberItem; isAdmin: boolean }) {
           {busy === "decline" ? "Declining…" : "Decline"}
         </button>
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
     </li>
   );
 }

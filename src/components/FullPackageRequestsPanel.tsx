@@ -179,7 +179,7 @@ function PriceRow({ item }: { item: FullRequestItem }) {
         </button>
       </div>
       <p className="text-xs text-slate-500">Closing doesn&apos;t email the customer: tell them yourself if you need to.</p>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
     </li>
   );
 }
@@ -239,7 +239,7 @@ function InvoicedRow({ item }: { item: FullRequestItem }) {
           {busy ? "Cancelling…" : "Cancel invoice and re-price"}
         </button>
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
     </li>
   );
 }

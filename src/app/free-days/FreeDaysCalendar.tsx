@@ -87,7 +87,7 @@ export default function FreeDaysCalendar({
           <button type="button" onClick={() => onChange([])} className="text-sm text-slate-300 hover:text-white underline px-2 py-1.5">Clear all days</button>
         )}
       </div>
-      {rangeError && <p className="text-sm text-red-400 mt-2">{rangeError}</p>}
+      {rangeError && <p role="alert" className="text-sm text-red-400 mt-2">{rangeError}</p>}
     </div>
   );
 }

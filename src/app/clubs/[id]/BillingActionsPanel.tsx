@@ -110,7 +110,7 @@ export default function BillingActionsPanel({
           className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
           {busy ? "Working…" : "Send come-back link"}
         </button>
-        {message && <p className={`text-sm ${message.tone === "ok" ? "text-green-400" : "text-red-400"}`}>{message.text}</p>}
+        {message && <p role={message.tone === "ok" ? "status" : "alert"} className={`text-sm ${message.tone === "ok" ? "text-green-400" : "text-red-400"}`}>{message.text}</p>}
       </div>
     );
   }
@@ -155,7 +155,7 @@ export default function BillingActionsPanel({
           </button>
         ))}
       </div>
-      {message && <p className={`text-sm ${message.tone === "ok" ? "text-green-400" : "text-red-400"}`}>{message.text}</p>}
+      {message && <p role={message.tone === "ok" ? "status" : "alert"} className={`text-sm ${message.tone === "ok" ? "text-green-400" : "text-red-400"}`}>{message.text}</p>}
 
       {offers.length > 0 && (
         <div className="pt-3 border-t border-slate-700">

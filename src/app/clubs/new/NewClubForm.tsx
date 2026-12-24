@@ -136,7 +136,7 @@ export default function NewClubForm({ packages }: { packages: PlanPackage[] }) {
         </Field>
       </div>
 
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      {error && <p role="alert" className="text-red-400 text-sm">{error}</p>}
 
       <button type="submit" disabled={submitting}
         className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold py-3 rounded-xl">

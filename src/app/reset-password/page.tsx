@@ -111,7 +111,7 @@ function ResetInner() {
             onChange={(e) => setForm({ ...form, confirm: e.target.value })} className={input} />
         </div>
 
-        {error && <p className="text-red-400 text-sm">{error}</p>}
+        {error && <p role="alert" className="text-red-400 text-sm">{error}</p>}
 
         <button type="submit" disabled={saving || !form.next || !form.confirm}
           className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-900 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors">
