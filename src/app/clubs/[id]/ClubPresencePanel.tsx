@@ -66,7 +66,7 @@ export default function ClubPresencePanel({
       ) : (
         <p className="text-xs text-slate-300">No customer care officer or moderator has this account open right now.</p>
       )}
-      {message && <p className="text-sm text-green-300">{message}</p>}
+      {message && <p role="status" className="text-sm text-green-300">{message}</p>}
       {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
     </div>
   );

@@ -109,7 +109,7 @@ export default function StaffManager({ initialUsers, currentUserId }: { initialU
             {ROLES.map(r => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
           </select>
         </div>
-        {error && <p className="text-red-400 text-sm">{error}</p>}
+        {error && <p role="alert" className="text-red-400 text-sm">{error}</p>}
         <button type="submit" disabled={saving}
           className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-900 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors">
           {saving ? "Adding…" : "Add Staff"}
@@ -158,7 +158,7 @@ function ResetPasswordInline({ userId, onDone }: { userId: string; onDone: () =>
         <button type="button" onClick={() => setPassword(suggestPassword())}
           className="px-3 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium whitespace-nowrap">🎲 Generate</button>
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
       <div className="flex gap-2">
         <button type="button" onClick={submit} disabled={busy || password.length < 12}
           className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-1.5 rounded-lg">

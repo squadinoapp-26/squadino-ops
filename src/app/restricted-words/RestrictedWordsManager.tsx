@@ -68,8 +68,8 @@ export default function RestrictedWordsManager({ words, canManage }: { words: Ro
         <p className="text-sm text-slate-500">Only platform super admins and admins can change this list.</p>
       )}
 
-      {error && <p className="rounded-lg bg-red-950 text-red-300 px-3 py-2 text-sm">{error}</p>}
-      {notice && <p className="rounded-lg bg-green-950 text-green-300 px-3 py-2 text-sm">{notice}</p>}
+      {error && <p role="alert" className="rounded-lg bg-red-950 text-red-300 px-3 py-2 text-sm">{error}</p>}
+      {notice && <p role="status" className="rounded-lg bg-green-950 text-green-300 px-3 py-2 text-sm">{notice}</p>}
 
       <div className="bg-slate-800 border border-slate-700 rounded-2xl p-5 space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">

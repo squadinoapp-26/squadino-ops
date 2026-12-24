@@ -59,8 +59,8 @@ export default function PackagesManager({ initial, needsApproval = false }: { in
           Package prices and limits need an admin&apos;s approval. Press Save to send your change to an admin; nothing changes until they approve it.
         </p>
       )}
-      {notice && <p className="rounded-xl bg-green-950 text-green-300 px-4 py-3 text-sm">{notice}</p>}
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      {notice && <p role="status" className="rounded-xl bg-green-950 text-green-300 px-4 py-3 text-sm">{notice}</p>}
+      {error && <p role="alert" className="text-red-400 text-sm">{error}</p>}
       <div className="space-y-3">
         {packages.map(pkg => (
           <div key={pkg.id} className="bg-slate-800 border border-slate-700 rounded-2xl p-5 space-y-3">
@@ -194,7 +194,7 @@ function NewPackageForm({ nextSortOrder, onCreated }: { nextSortOrder: number; o
             className="w-full bg-slate-700 border border-slate-600 text-white rounded-lg px-3 py-2 text-sm" />
         </Field>
       </div>
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      {error && <p role="alert" className="text-red-400 text-sm">{error}</p>}
       <button type="submit" disabled={saving}
         className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-900 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors">
         {saving ? "Creating…" : "Create Package"}

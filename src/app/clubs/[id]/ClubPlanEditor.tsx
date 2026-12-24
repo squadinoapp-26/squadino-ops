@@ -104,7 +104,7 @@ export default function ClubPlanEditor({
           Plan and user-limit changes need an admin&apos;s approval. Saving sends a request; nothing changes until an admin approves it.
         </p>
       )}
-      {notice && <p className="rounded-xl bg-green-950 text-green-300 px-3 py-2 text-sm">{notice}</p>}
+      {notice && <p role="status" className="rounded-xl bg-green-950 text-green-300 px-3 py-2 text-sm">{notice}</p>}
       {noPlan && (
         <p className="rounded-xl bg-amber-950 text-amber-300 px-3 py-2 text-sm">
           This club has no package, so it can&apos;t add any new members until one is chosen below.
@@ -129,7 +129,7 @@ export default function ClubPlanEditor({
             {savingPackage ? "Sending…" : needsApproval ? "Request" : "Save"}
           </button>
         </div>
-        {packageError && <p className="text-red-400 text-sm mt-1.5">{packageError}</p>}
+        {packageError && <p role="alert" className="text-red-400 text-sm mt-1.5">{packageError}</p>}
       </div>
 
       <div className="pt-2 border-t border-slate-700">
@@ -156,7 +156,7 @@ export default function ClubPlanEditor({
             </button>
           )}
         </div>
-        {overrideError && <p className="text-red-400 text-sm mt-1.5">{overrideError}</p>}
+        {overrideError && <p role="alert" className="text-red-400 text-sm mt-1.5">{overrideError}</p>}
       </div>
 
       <div className="flex items-center justify-between text-sm pt-2 border-t border-slate-700">

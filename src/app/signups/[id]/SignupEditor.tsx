@@ -111,7 +111,7 @@ export default function SignupEditor({
   if (!editing) {
     return (
       <div className="space-y-3">
-        {notice && <p className="rounded-lg bg-green-950 text-green-300 px-3 py-2 text-sm">{notice}</p>}
+        {notice && <p role="status" className="rounded-lg bg-green-950 text-green-300 px-3 py-2 text-sm">{notice}</p>}
         <div className="relative">
           {children}
           <button
@@ -233,7 +233,7 @@ export default function SignupEditor({
         </Labelled>
       </Section>
 
-      {error && <p className="rounded-lg bg-red-950 text-red-300 px-3 py-2 text-sm">{error}</p>}
+      {error && <p role="alert" className="rounded-lg bg-red-950 text-red-300 px-3 py-2 text-sm">{error}</p>}
       <div className="flex gap-3">
         <button type="submit" disabled={saving || !reason.trim()}
           className="bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">

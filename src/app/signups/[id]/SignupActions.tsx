@@ -95,7 +95,7 @@ export default function SignupActions({
 
   return (
     <div className="space-y-3">
-      {error && <p className="rounded-lg bg-red-950 text-red-300 px-3 py-2 text-sm">{error}</p>}
+      {error && <p role="alert" className="rounded-lg bg-red-950 text-red-300 px-3 py-2 text-sm">{error}</p>}
       {!rejecting ? (
         <div className="space-y-4">
         <div>
