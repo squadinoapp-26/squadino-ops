@@ -68,7 +68,7 @@ export default function SportsManager({ sports, canManage }: { sports: Row[]; ca
       <div className="bg-slate-800 border border-slate-700 rounded-2xl divide-y divide-slate-700">
         {sports.map((s) => (
           <div key={s.id} className="flex items-center gap-3 px-5 py-3">
-            <span className="text-xl w-7 text-center">{s.icon}</span>
+            <span aria-hidden="true" className="text-xl w-7 text-center">{s.icon}</span>
             <span className="flex-1 text-sm font-medium">{s.name}</span>
             <span className="text-xs text-slate-500">{s.clubs} club{s.clubs === 1 ? "" : "s"}</span>
             {canManage && (

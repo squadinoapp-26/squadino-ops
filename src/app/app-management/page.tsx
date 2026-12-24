@@ -21,7 +21,7 @@ export default async function AppManagementPage() {
         {canManageStaff(staff.role) && (
           <Link href="/app-management/staff"
             className="bg-slate-800 border border-slate-700 rounded-2xl p-6 hover:border-blue-600 transition-colors">
-            <span className="text-2xl">👥</span>
+            <span aria-hidden="true" className="text-2xl">👥</span>
             <h2 className="font-semibold mt-3">Staff</h2>
             <p className="text-sm text-slate-400 mt-1">Add workers, assign roles, deactivate access.</p>
           </Link>
@@ -29,7 +29,7 @@ export default async function AppManagementPage() {
         {canManagePackages(staff.role) && (
           <Link href="/app-management/packages"
             className="bg-slate-800 border border-slate-700 rounded-2xl p-6 hover:border-blue-600 transition-colors">
-            <span className="text-2xl">💳</span>
+            <span aria-hidden="true" className="text-2xl">💳</span>
             <h2 className="font-semibold mt-3">Packages</h2>
             <p className="text-sm text-slate-400 mt-1">Create packages and set user limits and pricing.</p>
           </Link>

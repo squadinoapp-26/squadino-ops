@@ -60,7 +60,7 @@ function ResetInner() {
     return (
       <div className={card}>
         <div className="text-center space-y-1">
-          <span className="text-3xl">⏰</span>
+          <span aria-hidden="true" className="text-3xl">⏰</span>
           <h1 className="text-white font-bold text-lg">This link has expired</h1>
           <p className="text-slate-400 text-sm">
             Reset links can only be used once and expire after an hour. Request a new one to continue.
@@ -78,7 +78,7 @@ function ResetInner() {
     return (
       <div className={card}>
         <div className="text-center space-y-1">
-          <span className="text-3xl">✅</span>
+          <span aria-hidden="true" className="text-3xl">✅</span>
           <h1 className="text-white font-bold text-lg">Password updated</h1>
           <p className="text-slate-400 text-sm">You&apos;ve been signed out everywhere. Taking you to sign in…</p>
         </div>
@@ -93,7 +93,7 @@ function ResetInner() {
   return (
     <div className={card}>
       <div className="text-center space-y-1">
-        <span className="text-3xl">⚡</span>
+        <span aria-hidden="true" className="text-3xl">⚡</span>
         <h1 className="text-white font-bold text-lg">Choose a new password</h1>
         <p className="text-slate-400 text-sm">This will sign you out on all your devices.</p>
       </div>

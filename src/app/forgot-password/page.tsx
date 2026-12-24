@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
         {sent ? (
           <>
             <div className="text-center space-y-1">
-              <span className="text-3xl">📧</span>
+              <span aria-hidden="true" className="text-3xl">📧</span>
               <h1 className="text-white font-bold text-lg">Check your inbox</h1>
               <p className="text-slate-400 text-sm">
                 If that email is registered, we&apos;ve sent a link to reset your password. It works once and
@@ -47,7 +47,7 @@ export default function ForgotPasswordPage() {
 
             {!mailLive && (
               <div className="bg-amber-950/60 border border-amber-800 rounded-xl p-4 text-left">
-                <p className="text-sm font-semibold text-amber-300 mb-1">⚠️ Email isn&apos;t switched on yet</p>
+                <p className="text-sm font-semibold text-amber-300 mb-1"><span aria-hidden="true">⚠️</span> Email isn&apos;t switched on yet</p>
                 <p className="text-xs text-amber-400">
                   No mail provider is configured, so nothing was actually sent. The reset link was written to
                   the server log instead — see the terminal running the app.
@@ -63,7 +63,7 @@ export default function ForgotPasswordPage() {
         ) : (
           <>
             <div className="text-center space-y-1">
-              <span className="text-3xl">⚡</span>
+              <span aria-hidden="true" className="text-3xl">⚡</span>
               <h1 className="text-white font-bold text-lg">Forgotten password</h1>
               <p className="text-slate-400 text-sm">Enter your email and we&apos;ll send you a link to choose a new one.</p>
             </div>

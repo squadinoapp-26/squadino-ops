@@ -156,7 +156,7 @@ function ResetPasswordInline({ userId, onDone }: { userId: string; onDone: () =>
           placeholder="New password (min. 12 characters)"
           className="flex-1 bg-slate-700 border border-slate-600 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         <button type="button" onClick={() => setPassword(suggestPassword())}
-          className="px-3 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium whitespace-nowrap">🎲 Generate</button>
+          className="px-3 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium whitespace-nowrap"><span aria-hidden="true">🎲</span> Generate</button>
       </div>
       {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
       <div className="flex gap-2">

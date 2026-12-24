@@ -101,7 +101,7 @@ export default async function ClubAccountsPage({
           })}
           {clubs.length === 0 && (
             <div className="text-center py-16 text-slate-500">
-              <p className="text-4xl mb-3">🏟️</p>
+              <p aria-hidden="true" className="text-4xl mb-3">🏟️</p>
               <p className="font-medium">{allClubs.length === 0 ? "No clubs yet. Create the first one." : "No clubs match."}</p>
             </div>
           )}

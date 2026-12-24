@@ -68,7 +68,7 @@ export default async function PendingSignupsPage() {
         ))}
         {signups.length === 0 && (
           <div className="text-center py-16 text-slate-500">
-            <p className="text-4xl mb-3">📥</p>
+            <p aria-hidden="true" className="text-4xl mb-3">📥</p>
             <p className="font-medium">No pending signups.</p>
           </div>
         )}
